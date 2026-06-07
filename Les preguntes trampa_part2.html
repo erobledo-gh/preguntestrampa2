@@ -1,0 +1,1002 @@
+<!DOCTYPE html>
+<html lang="ca">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Les 7 Preguntes "Trampa" de l'Eros</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;700;800&family=JetBrains+Mono:wght@400;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#080810;
+  --s1:#0f0f1c;
+  --s2:#141428;
+  --bdr:#1f1f38;
+  --acc:#c084fc;
+  --acc2:#f43f5e;
+  --grn:#34d399;
+  --gold:#fbbf24;
+  --txt:#ccc8e0;
+  --dim:#4a4a6a;
+  --wht:#f0eeff;
+  --glow-acc:0 0 22px rgba(192,132,252,.35);
+  --glow-grn:0 0 22px rgba(52,211,153,.35);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+
+body{
+  background:var(--bg);
+  color:var(--txt);
+  font-family:'JetBrains Mono',monospace;
+  min-height:100vh;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(ellipse 80% 60% at 20% 0%,rgba(192,132,252,.07) 0%,transparent 60%),
+    radial-gradient(ellipse 60% 40% at 80% 100%,rgba(244,63,94,.05) 0%,transparent 60%);
+}
+
+.scan{position:fixed;left:0;right:0;height:2px;background:linear-gradient(transparent,rgba(192,132,252,.06),transparent);pointer-events:none;z-index:998;animation:scanline 8s linear infinite}
+@keyframes scanline{0%{top:-4%}100%{top:104%}}
+
+.ptcl{position:fixed;top:0;left:0;width:100%;height:100%;pointer-events:none;z-index:999}
+.p{position:absolute;border-radius:50%;animation:fall linear forwards}
+@keyframes fall{0%{transform:translateY(-10px) rotate(0deg);opacity:1}100%{transform:translateY(100vh) rotate(700deg);opacity:0}}
+
+.wrap{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:36px 20px 80px}
+
+/* ── HEADER ── */
+.hdr{text-align:center;margin-bottom:50px;animation:fadeDown .8s ease}
+.hdr-eyebrow{
+  display:inline-flex;align-items:center;gap:8px;
+  font-size:9px;letter-spacing:5px;text-transform:uppercase;color:var(--acc);
+  margin-bottom:16px;padding:5px 14px;
+  border:1px solid rgba(192,132,252,.2);border-radius:20px;
+  background:rgba(192,132,252,.05);
+}
+.hdr h1{
+  font-family:'Syne',sans-serif;font-weight:800;
+  font-size:clamp(30px,7vw,56px);color:var(--wht);
+  line-height:1.05;letter-spacing:-2px;
+}
+.hdr h1 span{
+  background:linear-gradient(135deg,var(--acc),#e879f9);
+  -webkit-background-clip:text;-webkit-text-fill-color:transparent;background-clip:text;
+}
+.hdr-desc{margin-top:12px;font-size:12px;color:var(--dim);letter-spacing:1px;line-height:1.8}
+
+/* ── HOW IT WORKS ── */
+.how-box{
+  background:rgba(192,132,252,.04);
+  border:1px solid rgba(192,132,252,.15);
+  border-radius:12px;padding:16px 20px;
+  margin-bottom:36px;font-size:11px;color:var(--dim);line-height:1.9;
+}
+.how-box strong{color:var(--acc)}
+
+/* ── PROGRESS ── */
+.prog-wrap{
+  background:var(--s1);border:1px solid var(--bdr);
+  border-radius:12px;padding:16px 22px;
+  display:flex;align-items:center;gap:16px;
+  margin-bottom:40px;
+}
+.prog-label{font-size:10px;color:var(--dim);letter-spacing:3px;white-space:nowrap}
+.prog-track{flex:1;height:6px;background:var(--bdr);border-radius:3px;overflow:hidden}
+.prog-fill{height:100%;border-radius:3px;background:linear-gradient(90deg,var(--acc),#e879f9);transition:width .6s cubic-bezier(.4,0,.2,1);width:0%;box-shadow:0 0 10px rgba(192,132,252,.4)}
+.prog-count{font-family:'Syne',sans-serif;font-weight:700;font-size:13px;color:var(--acc);white-space:nowrap}
+
+/* ── CARD ── */
+.card{
+  background:var(--s1);
+  border:1px solid var(--bdr);
+  border-radius:16px;
+  padding:30px;
+  margin-bottom:14px;
+  position:relative;
+  transition:border-color .4s,opacity .4s,transform .4s,box-shadow .4s;
+  animation:fadeUp .5s ease both;
+  overflow:hidden;
+}
+.card::after{
+  content:'';position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.015) 0%,transparent 50%);
+  pointer-events:none;
+}
+.card.active{border-color:rgba(192,132,252,.35);box-shadow:0 0 40px rgba(192,132,252,.08)}
+.card.active .card-line{background:linear-gradient(90deg,transparent,var(--acc),transparent);opacity:1}
+.card.solved{border-color:rgba(52,211,153,.3);box-shadow:0 0 30px rgba(52,211,153,.06)}
+.card.solved .card-line{background:linear-gradient(90deg,transparent,var(--grn),transparent);opacity:1}
+.card.locked{opacity:.3;pointer-events:none;transform:scale(.99)}
+
+.card-line{position:absolute;top:0;left:0;right:0;height:1px;opacity:0;transition:opacity .4s}
+
+.card-top{display:flex;align-items:center;gap:12px;margin-bottom:22px}
+.c-num{
+  font-family:'Syne',sans-serif;font-size:10px;font-weight:700;
+  letter-spacing:3px;color:var(--acc);
+  border:1px solid rgba(192,132,252,.25);border-radius:6px;
+  padding:4px 10px;background:rgba(192,132,252,.05);
+  white-space:nowrap;
+}
+.c-title{font-family:'Syne',sans-serif;font-weight:700;font-size:15px;color:var(--wht)}
+.c-status{margin-left:auto;font-size:22px;transition:all .3s}
+
+.c-body{font-size:13px;line-height:1.9;color:var(--txt);margin-bottom:22px}
+.c-body strong{color:var(--gold);font-weight:700}
+.c-body em{color:var(--dim);font-style:normal;font-size:11px}
+
+/* ── OPTIONS ── */
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:16px}
+@media(max-width:500px){.opts{grid-template-columns:1fr}}
+
+.opt{
+  display:flex;align-items:flex-start;gap:10px;
+  background:rgba(255,255,255,.02);
+  border:1px solid var(--bdr);
+  border-radius:10px;padding:11px 14px;
+  cursor:pointer;transition:all .18s;
+  font-family:'JetBrains Mono',monospace;
+  font-size:12px;color:var(--txt);line-height:1.55;text-align:left;
+}
+.opt:hover{border-color:rgba(192,132,252,.4);background:rgba(192,132,252,.07);color:var(--wht)}
+.opt.selected{border-color:var(--acc);background:rgba(192,132,252,.12);color:var(--acc)}
+.opt.correct{border-color:var(--grn)!important;background:rgba(52,211,153,.1)!important;color:var(--grn)!important;pointer-events:none}
+.opt.wrong-sel{border-color:var(--acc2)!important;background:rgba(244,63,94,.1)!important;color:var(--acc2)!important;animation:shake .4s ease}
+.opt.disabled{pointer-events:none;opacity:.45}
+.opt.disabled.correct,.opt.disabled.selected.correct{opacity:1}
+
+.opt-key{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:14px;
+  color:var(--dim);min-width:16px;transition:color .18s;flex-shrink:0;
+}
+.opt:hover .opt-key{color:var(--acc)}
+.opt.selected .opt-key{color:var(--acc)}
+.opt.correct .opt-key{color:var(--grn)}
+.opt.wrong-sel .opt-key{color:var(--acc2)}
+
+/* ── BTN ── */
+.row-bottom{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-check{
+  background:transparent;
+  border:1px solid rgba(192,132,252,.4);
+  color:var(--acc);
+  font-family:'Syne',sans-serif;font-weight:700;
+  font-size:10px;letter-spacing:3px;
+  padding:9px 22px;border-radius:8px;cursor:pointer;
+  text-transform:uppercase;transition:all .2s;
+}
+.btn-check:hover:not(:disabled){background:var(--acc);color:#000;box-shadow:var(--glow-acc)}
+.btn-check:disabled{opacity:.3;pointer-events:none}
+
+.hint-btn{
+  background:none;border:none;color:var(--dim);
+  font-family:'JetBrains Mono',monospace;font-size:11px;
+  cursor:pointer;text-decoration:underline;letter-spacing:1px;transition:color .2s;
+}
+.hint-btn:hover{color:var(--txt)}
+.hint-box{
+  display:none;margin-top:10px;font-size:11px;color:#c8a84b;
+  padding:9px 14px;background:rgba(251,191,36,.04);
+  border-left:2px solid rgba(251,191,36,.5);
+  border-radius:0 6px 6px 0;line-height:1.75;animation:fadeIn .3s ease;
+}
+.fb{margin-top:10px;font-size:11px;letter-spacing:1px;min-height:16px;transition:all .3s}
+.fb.ok{color:var(--grn)}
+.fb.err{color:var(--acc2)}
+
+/* ── LETTER REVEAL ── */
+.letter-reveal{
+  display:inline-flex;align-items:center;gap:8px;
+  margin-top:12px;padding:10px 16px;
+  background:rgba(52,211,153,.06);
+  border:1px solid rgba(52,211,153,.25);
+  border-radius:10px;animation:popIn .3s ease;
+}
+.letter-big{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:28px;
+  color:var(--grn);text-shadow:0 0 20px rgba(52,211,153,.6);
+  animation:letterPop .4s cubic-bezier(.34,1.56,.64,1);
+}
+.letter-desc{font-size:11px;color:var(--dim);letter-spacing:1px}
+
+/* ── SEPARATOR ── */
+hr.sep{border:none;border-top:1px solid var(--bdr);margin:32px 0}
+
+/* ══════════════ KEYPAD ══════════════ */
+#kp-section{display:none;animation:fadeUp .6s ease}
+.kp-outer{
+  background:var(--s1);border:1px solid rgba(192,132,252,.2);
+  border-radius:16px;padding:40px 30px;text-align:center;position:relative;overflow:hidden;
+}
+.kp-outer::before{
+  content:'';position:absolute;inset:0;border-radius:16px;
+  background:linear-gradient(135deg,rgba(255,255,255,.015) 0%,transparent 50%);pointer-events:none;
+}
+
+.kp-eyebrow{
+  display:inline-block;font-size:9px;letter-spacing:5px;text-transform:uppercase;
+  color:var(--acc);margin-bottom:18px;
+}
+.kp-sub{font-size:12px;color:var(--txt);margin-bottom:28px}
+
+.lock-ico{font-size:48px;margin-bottom:20px;transition:all .4s;display:block}
+.lock-ico.open{animation:bounce .6s cubic-bezier(.34,1.56,.64,1)}
+@keyframes bounce{0%,100%{transform:scale(1)}50%{transform:scale(1.15)}}
+
+/* ── ATTEMPTS ── */
+.attempts-bar{
+  display:flex;align-items:center;justify-content:center;gap:12px;margin-bottom:24px;
+  font-size:10px;color:var(--dim);letter-spacing:2px;
+}
+.att-dot{
+  width:12px;height:12px;border-radius:50%;border:1px solid rgba(192,132,252,.3);
+  background:rgba(192,132,252,.1);transition:all .3s;
+}
+.att-dot.used{background:var(--acc2);border-color:var(--acc2);box-shadow:0 0 10px rgba(244,63,94,.4)}
+
+/* ── DISPLAY ── */
+.kp-disp{
+  display:flex;gap:6px;justify-content:center;margin-bottom:28px;flex-wrap:wrap;
+}
+.ds{
+  width:40px;height:50px;display:flex;align-items:center;justify-content:center;
+  font-family:'Syne',sans-serif;font-weight:800;font-size:24px;
+  border:2px solid var(--bdr);border-radius:8px;color:var(--txt);
+  background:rgba(255,255,255,.02);transition:all .2s;
+}
+.ds.filled{color:var(--acc);border-color:rgba(192,132,252,.4);background:rgba(192,132,252,.08)}
+.ds.err{border-color:var(--acc2);background:rgba(244,63,94,.1);animation:shake .3s}
+.ds.win{border-color:var(--grn);color:var(--grn);background:rgba(52,211,153,.1);box-shadow:0 0 15px rgba(52,211,153,.3)}
+
+@keyframes shake{0%,100%{transform:translateX(0)}25%{transform:translateX(-5px)}75%{transform:translateX(5px)}}
+
+/* ── KEYPAD GRID ── */
+.kp-grid{
+  display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:24px;max-width:320px;margin-left:auto;margin-right:auto;
+}
+.kp-key{
+  padding:14px 8px;border:1px solid var(--bdr);border-radius:8px;
+  background:rgba(255,255,255,.02);color:var(--txt);font-weight:700;
+  cursor:pointer;transition:all .15s;user-select:none;font-size:13px;
+}
+.kp-key:hover{border-color:rgba(192,132,252,.5);background:rgba(192,132,252,.1);color:var(--acc)}
+.kp-key.del{grid-column:span 2;background:rgba(244,63,94,.05);border-color:rgba(244,63,94,.25)}
+.kp-key.del:hover{background:rgba(244,63,94,.15);border-color:rgba(244,63,94,.5);color:var(--acc2)}
+.kp-key.disabled-key{opacity:.25;pointer-events:none;cursor:not-allowed}
+
+/* ── FEEDBACK ── */
+.kp-fb{display:block;min-height:20px;margin-top:16px;font-size:12px;color:var(--dim);
+  letter-spacing:1px;transition:color .3s;animation:fadeIn .3s ease;
+}
+.kp-fb.ok{color:var(--grn);font-weight:700}
+.kp-fb.err{color:var(--acc2);font-weight:700}
+
+/* ── BLOCKED MSG ── */
+.blocked-msg{
+  display:none;padding:16px 20px;background:rgba(244,63,94,.08);border:1px solid rgba(244,63,94,.3);
+  border-radius:8px;color:var(--acc2);font-size:11px;line-height:1.8;margin-top:20px;
+}
+.blocked-msg strong{color:var(--acc2)}
+
+/* ── RESTART BTN ── */
+#restart-btn{
+  display:none;margin-top:20px;
+  background:transparent;border:1px solid rgba(244,63,94,.4);color:var(--acc2);
+  font-family:'Syne',sans-serif;font-weight:700;font-size:10px;letter-spacing:2px;
+  padding:10px 24px;border-radius:8px;cursor:pointer;text-transform:uppercase;
+  transition:all .2s;
+}
+#restart-btn:hover{background:var(--acc2);color:#000}
+
+/* ── WIN SCREEN ── */
+#win-screen{
+  display:none;background:var(--s1);border:1px solid rgba(52,211,153,.3);
+  border-radius:16px;padding:40px 30px;text-align:center;
+  animation:fadeUp .6s ease;
+  margin-bottom:40px;
+}
+.win-title{
+  font-family:'Syne',sans-serif;font-weight:800;font-size:clamp(24px,5vw,42px);
+  color:var(--grn);margin-bottom:12px;text-shadow:0 0 20px rgba(52,211,153,.4);
+}
+.win-subtitle{font-size:13px;color:var(--txt);margin-bottom:20px}
+.code-display{
+  display:inline-block;font-size:28px;font-weight:700;color:var(--grn);
+  letter-spacing:4px;font-family:'Syne',sans-serif;padding:16px 24px;
+  background:rgba(52,211,153,.08);border:1px solid rgba(52,211,153,.25);
+  border-radius:8px;margin:20px 0;box-shadow:0 0 20px rgba(52,211,153,.15);
+}
+
+/* ── ANIMATIONS ── */
+@keyframes fadeIn{0%{opacity:0}100%{opacity:1}}
+@keyframes fadeUp{0%{opacity:0;transform:translateY(20px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes fadeDown{0%{opacity:0;transform:translateY(-20px)}100%{opacity:1;transform:translateY(0)}}
+@keyframes popIn{0%{opacity:0;transform:scale(.8)}100%{opacity:1;transform:scale(1)}}
+@keyframes letterPop{0%{opacity:0;transform:scale(0) rotate(-180deg)}100%{opacity:1;transform:scale(1) rotate(0)}}
+
+/* ── SQUARE WRAPPER ── */
+.sq-wrap{
+  background:rgba(192,132,252,.04);border:1px solid rgba(192,132,252,.15);
+  border-radius:10px;padding:24px;margin-bottom:16px;display:flex;
+  flex-direction:column;align-items:center;
+}
+.sq-caption{font-size:10px;color:var(--dim);margin-top:12px;letter-spacing:1px}
+
+/* ── Scroll behavior ── */
+@media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important;animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<div class="scan"></div>
+<div class="ptcl" id="ptcl"></div>
+
+<div class="wrap">
+  <!-- HEADER -->
+  <div class="hdr">
+    <div class="hdr-eyebrow">🔐 DESXIFRA EL CODI</div>
+    <h1>Les 7 Preguntes<br><span>"Trampa"</span></h1>
+    <div class="hdr-desc">Resol els enigmes, revela les lletres i descobre la paraula secreta per desbloquejar el candau.</div>
+  </div>
+
+  <!-- HOW IT WORKS -->
+  <div class="how-box">
+    <strong>🧩 Com funciona?</strong><br>
+    Cada pregunta té una resposta correcta. Quan l'encertis, revelaràs una lletra. 
+    Recopila totes les lletres, ordena-les segons les taules de conversió i introdueix la paraula secreta al candau final.
+  </div>
+
+  <!-- PROGRESS -->
+  <div class="prog-wrap">
+    <span class="prog-label">PROGRÉS</span>
+    <div class="prog-track"><div class="prog-fill" id="prog-fill"></div></div>
+    <span class="prog-count" id="prog-count">0 / 7</span>
+  </div>
+
+<!-- ══════════════════════════════════ -->
+<!-- PREGUNTA 1: Els tres interruptors -->
+<!-- ══════════════════════════════════ -->
+<div class="card active" id="card0" style="animation-delay:.05s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 01</div>
+    <div class="c-title">🧠 Els tres interruptors</div>
+    <div class="c-status" id="ico0">🔓</div>
+  </div>
+  <div class="c-body">
+    Hi ha tres interruptors a la planta baixa i una bombeta al pis de dalt.<br>
+    <strong>Només pots pujar una vegada.</strong><br><br>
+    Com pots saber quin interruptor encén la bombeta?<br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <div class="opts" id="opts0">
+    <button class="opt" onclick="sel(0,0)"><span class="opt-key">1</span>Encens un interruptor i puges directament</button>
+    <button class="opt" onclick="sel(0,1)"><span class="opt-key">2</span>Encens dos interruptors alhora i puges</button>
+    <button class="opt" onclick="sel(0,2)"><span class="opt-key">3</span>Encens un, l'apagues, encens un altre i puges</button>
+    <button class="opt" onclick="sel(0,3)"><span class="opt-key">4</span>Encens un durant uns minuts, l'apagues, encens un altre i puges</button>
+    <button class="opt" onclick="sel(0,4)"><span class="opt-key">5</span>No es pot saber</button>
+  </div>
+  <!-- Conversion table R1 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió P1:</strong><br>
+    1→X &nbsp;|&nbsp; 2→W &nbsp;|&nbsp; 3→Q &nbsp;|&nbsp; 4→U &nbsp;|&nbsp; 5→Z
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn0" onclick="check(0)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(0)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h0">Una bombeta pot donar més informació que simplement estar encesa o apagada. Pots observar-la de prop i tocar-la...</div>
+  <div class="fb" id="fb0"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- PREGUNTA 2: Les targetes numerades -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card1" style="animation-delay:.1s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 02</div>
+    <div class="c-title">🔢 Les targetes numerades</div>
+    <div class="c-status" id="ico1">🔒</div>
+  </div>
+  <div class="c-body">
+    Tens 5 targetes: <strong>2, 4, 6, 8, 10</strong><br>
+    Vols dividir-les en dos grups de <strong>2 i 3 targetes</strong> de manera que:<br>
+    👉 La diferència entre les sumes sigui mínima<br>
+    👉 I el grup de 2 targetes ha de tenir la suma més gran possible<br><br>
+    Com ho fas?<br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <div class="opts" id="opts1">
+    <button class="opt" onclick="sel(1,0)"><span class="opt-key">1</span>(2, 4, 10) i (6, 8)</button>
+    <button class="opt" onclick="sel(1,1)"><span class="opt-key">2</span>(2, 6, 8) i (4, 10)</button>
+    <button class="opt" onclick="sel(1,2)"><span class="opt-key">3</span>No es pot fer amb aquestes targetes</button>
+    <button class="opt" onclick="sel(1,3)"><span class="opt-key">4</span>(2, 8) i (4, 6, 10)</button>
+    <button class="opt" onclick="sel(1,4)"><span class="opt-key">5</span>Qualsevol combinació funciona</button>
+  </div>
+  <!-- Conversion table R2 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió P2:</strong><br>
+    1→K &nbsp;|&nbsp; 2→V &nbsp;|&nbsp; 3→L &nbsp;|&nbsp; 4→E &nbsp;|&nbsp; 5→M
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn1" onclick="check(1)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(1)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h1">Potser cal fer sumes... La suma total és 30. Busca la divisió 2+3 on el grup de 2 sigui el més gran possible però la diferència entre grups sigui mínima.</div>
+  <div class="fb" id="fb1"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- PREGUNTA 3: Els dos busos         -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card2" style="animation-delay:.15s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 03</div>
+    <div class="c-title">🚌 Els dos busos</div>
+    <div class="c-status" id="ico2">🔒</div>
+  </div>
+  <div class="c-body">
+    Un bus surt cada <strong>10 minuts</strong> de Terrassa cap a Barcelona.<br>
+    Un altre surt cada <strong>15 minuts</strong>.<br><br>
+    Si avui coincideixen exactament a les <strong>10:00</strong>, quan tornaran a coincidir?<br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <div class="opts" id="opts2">
+    <button class="opt" onclick="sel(2,0)"><span class="opt-key">1</span>10:30</button>
+    <button class="opt" onclick="sel(2,1)"><span class="opt-key">2</span>10:45</button>
+    <button class="opt" onclick="sel(2,2)"><span class="opt-key">3</span>11:00</button>
+    <button class="opt" onclick="sel(2,3)"><span class="opt-key">4</span>11:30</button>
+    <button class="opt" onclick="sel(2,4)"><span class="opt-key">5</span>12:00</button>
+  </div>
+  <!-- Conversion table R3 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió P3:</strong><br>
+    1→P &nbsp;|&nbsp; 2→E &nbsp;|&nbsp; 3→Q &nbsp;|&nbsp; 4→L &nbsp;|&nbsp; 5→O
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn2" onclick="check(2)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(2)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h2">Pensa-ho bé! Has de trobar el mínim comú múltiple de 10 i 15.</div>
+  <div class="fb" id="fb2"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- PREGUNTA 4: El pastís misterós    -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card3" style="animation-delay:.2s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 04</div>
+    <div class="c-title">🎂 El pastís misterós</div>
+    <div class="c-status" id="ico3">🔒</div>
+  </div>
+  <div class="c-body">
+    Tens un pastís rodó acabat de fer i l'has de repartir entre <strong>8 persones</strong>.<br>
+    Tothom ha de rebre una porció exactament igual de mida i volum.<br><br>
+    Només disposes d'un ganivet que fa talls rectes i vols utilitzar el <strong>menor nombre possible de talls</strong>.<br><br>
+    Quin és el mínim nombre de talls rectes que necessites per obtenir 8 porcions exactament iguals?<br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <div class="opts" id="opts3">
+    <button class="opt" onclick="sel(3,0)"><span class="opt-key">1</span>2</button>
+    <button class="opt" onclick="sel(3,1)"><span class="opt-key">2</span>3</button>
+    <button class="opt" onclick="sel(3,2)"><span class="opt-key">3</span>4</button>
+    <button class="opt" onclick="sel(3,3)"><span class="opt-key">4</span>5</button>
+    <button class="opt" onclick="sel(3,4)"><span class="opt-key">5</span>8</button>
+  </div>
+  <!-- Conversion table R4 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió P4:</strong><br>
+    1→C &nbsp;|&nbsp; 2→S &nbsp;|&nbsp; 3→I &nbsp;|&nbsp; 4→D &nbsp;|&nbsp; 5→J
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn3" onclick="check(3)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(3)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h3">No pensis només en com es veu el pastís des de dalt. Recorda que un pastís té alçada i que un mateix tall pot dividir diverses parts alhora.</div>
+  <div class="fb" id="fb3"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- PREGUNTA 5: Quants triangles?     -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card4" style="animation-delay:.25s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 05</div>
+    <div class="c-title">🔺 Quants triangles hi veus?</div>
+    <div class="c-status" id="ico4">🔒</div>
+  </div>
+  <div class="c-body">
+    Observa la següent figura i compta tots els triangles, tant els petits com els formats per la combinació de diversos triangles.<br><br>
+    <strong>Quants triangles hi ha en total?</strong><br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <!-- Triangle figure -->
+  <div class="sq-wrap">
+    <svg width="200" height="180" viewBox="0 0 200 180" xmlns="http://www.w3.org/2000/svg">
+      <!-- Big outer triangle -->
+      <polygon points="100,10 190,170 10,170" fill="none" stroke="#c084fc" stroke-width="2.5"/>
+      <!-- Row 1: 2 inner triangles from top -->
+      <line x1="55" y1="90" x2="145" y2="90" stroke="rgba(192,132,252,.5)" stroke-width="1.5"/>
+      <!-- Vertical dividers row 1 -->
+      <line x1="100" y1="10" x2="100" y2="90" stroke="rgba(192,132,252,.5)" stroke-width="1.5"/>
+      <!-- Row 2 dividers -->
+      <line x1="55" y1="90" x2="100" y2="170" stroke="rgba(192,132,252,.5)" stroke-width="1.5"/>
+      <line x1="100" y1="90" x2="55" y2="170" stroke="rgba(192,132,252,.5)" stroke-width="1.5"/>
+      <line x1="100" y1="90" x2="145" y2="170" stroke="rgba(192,132,252,.5)" stroke-width="1.5"/>
+      <line x1="145" y1="90" x2="100" y2="170" stroke="rgba(192,132,252,.5)" stroke-width="1.5"/>
+      <!-- Middle horizontals -->
+      <line x1="10" y1="170" x2="55" y2="90" stroke="rgba(192,132,252,.2)" stroke-width="1"/>
+      <line x1="190" y1="170" x2="145" y2="90" stroke="rgba(192,132,252,.2)" stroke-width="1"/>
+    </svg>
+    <div class="sq-caption">Compta tots els triangles de totes les mides</div>
+  </div>
+  <div class="opts" id="opts4">
+    <button class="opt" onclick="sel(4,0)"><span class="opt-key">1</span>12</button>
+    <button class="opt" onclick="sel(4,1)"><span class="opt-key">2</span>14</button>
+    <button class="opt" onclick="sel(4,2)"><span class="opt-key">3</span>16</button>
+    <button class="opt" onclick="sel(4,3)"><span class="opt-key">4</span>18</button>
+    <button class="opt" onclick="sel(4,4)"><span class="opt-key">5</span>20</button>
+  </div>
+  <!-- Conversion table R5 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió P5:</strong><br>
+    1→H &nbsp;|&nbsp; 2→N &nbsp;|&nbsp; 3→A &nbsp;|&nbsp; 4→F &nbsp;|&nbsp; 5→B
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn4" onclick="check(4)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(4)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h4">No comptis només els triangles més petits. Alguns estan formats per la unió de diversos triangles.</div>
+  <div class="fb" id="fb4"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- PREGUNTA 6: Les tres portes       -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card5" style="animation-delay:.3s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 06</div>
+    <div class="c-title">🚪 Les tres portes</div>
+    <div class="c-status" id="ico5">🔒</div>
+  </div>
+  <div class="c-body">
+    Davant teu hi ha tres portes:<br>
+    • Una porta porta a un tresor.<br>
+    • Les altres dues porten a una habitació buida.<br><br>
+    A cada porta hi ha un cartell:<br>
+    • Porta 1: <strong>"El tresor és aquí."</strong><br>
+    • Porta 2: <strong>"El tresor no és aquí."</strong><br>
+    • Porta 3: <strong>"El tresor no és a la porta 1."</strong><br><br>
+    Saps que només <strong>UN</strong> dels tres cartells diu la veritat.<br>
+    A quina porta és el tresor?<br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <div class="opts" id="opts5">
+    <button class="opt" onclick="sel(5,0)"><span class="opt-key">1</span>Porta 1</button>
+    <button class="opt" onclick="sel(5,1)"><span class="opt-key">2</span>Porta 2</button>
+    <button class="opt" onclick="sel(5,2)"><span class="opt-key">3</span>Porta 3</button>
+    <button class="opt" onclick="sel(5,3)"><span class="opt-key">4</span>No es pot saber</button>
+    <button class="opt" onclick="sel(5,4)"><span class="opt-key">5</span>Hi ha més d'una solució</button>
+  </div>
+  <!-- Conversion table R6 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió P6:</strong><br>
+    1→Y &nbsp;|&nbsp; 2→G &nbsp;|&nbsp; 3→T &nbsp;|&nbsp; 4→W &nbsp;|&nbsp; 5→J
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn5" onclick="check(5)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(5)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h5">Prova què passaria si el tresor fos darrere de cada porta i mira quants cartells serien veritat.</div>
+  <div class="fb" id="fb5"></div>
+</div>
+
+<!-- ══════════════════════════════════ -->
+<!-- PREGUNTA 7: Dos pares i dos fills -->
+<!-- ══════════════════════════════════ -->
+<div class="card locked" id="card6" style="animation-delay:.35s">
+  <div class="card-line"></div>
+  <div class="card-top">
+    <div class="c-num">PREGUNTA 07</div>
+    <div class="c-title">🎣 Dos pares i dos fills</div>
+    <div class="c-status" id="ico6">🔒</div>
+  </div>
+  <div class="c-body">
+    Dos pares i dos fills van a pescar.<br>
+    Pesquen <strong>3 peixos</strong> i cadascú se n'emporta un.<br><br>
+    Com és possible?<br><br>
+    <em>📌 Recorda el número de la resposta correcta i consulta la taula de conversió</em>
+  </div>
+  <div class="opts" id="opts6">
+    <button class="opt" onclick="sel(6,0)"><span class="opt-key">1</span>S'han repartit els peixos</button>
+    <button class="opt" onclick="sel(6,1)"><span class="opt-key">2</span>Un peix és compartit</button>
+    <button class="opt" onclick="sel(6,2)"><span class="opt-key">3</span>Són un avi, un pare i un fill</button>
+    <button class="opt" onclick="sel(6,3)"><span class="opt-key">4</span>Falta informació</button>
+    <button class="opt" onclick="sel(6,4)"><span class="opt-key">5</span>És impossible</button>
+  </div>
+  <!-- Conversion table R7 -->
+  <div style="margin-bottom:12px;padding:10px 14px;background:rgba(0,0,0,.25);border:1px solid var(--bdr);border-radius:8px;font-size:11px;color:var(--dim);line-height:2">
+    📊 <strong style="color:var(--acc)">Taula de conversió P7:</strong><br>
+    1→Z &nbsp;|&nbsp; 2→Y &nbsp;|&nbsp; 3→R &nbsp;|&nbsp; 4→X &nbsp;|&nbsp; 5→K
+  </div>
+  <div class="row-bottom">
+    <button class="btn-check" id="btn6" onclick="check(6)" disabled>VERIFICAR</button>
+    <button class="hint-btn" onclick="togHint(6)">[ pista ]</button>
+  </div>
+  <div class="hint-box" id="h6">Qui pot ser alhora pare i fill?</div>
+  <div class="fb" id="fb6"></div>
+</div>
+
+<hr class="sep">
+
+<!-- ══════════════════════════════════ -->
+<!-- CANDAU / KEYPAD                   -->
+<!-- ══════════════════════════════════ -->
+<div id="kp-section">
+  <div class="kp-outer">
+    <div class="kp-eyebrow">⬡ ACCÉS RESTRINGIT ⬡</div>
+    <div class="kp-sub">Introdueix la paraula secreta de 7 lletres per desbloquejar el candau.</div>
+    <div class="lock-ico" id="lock-ico">🔒</div>
+
+    <!-- Attempts indicator -->
+    <div class="attempts-bar" id="attempts-bar">
+      <span>INTENTS:</span>
+      <div class="att-dot" id="dot0"></div>
+      <div class="att-dot" id="dot1"></div>
+      <div class="att-dot" id="dot2"></div>
+    </div>
+
+    <!-- Blocked message -->
+    <div class="blocked-msg" id="blocked-msg">
+      <strong>🔴 CANDAU BLOQUEJAT</strong>
+      Has esgotat els 3 intents. Per seguretat, el sistema s'ha bloquejat.<br>
+      Hauràs de tornar a respondre totes les preguntes des del principi per a intentar de nou el codi d'accés.
+    </div>
+
+    <div class="kp-disp" id="kp-disp">
+      <div class="ds" id="ds0">_</div>
+      <div class="ds" id="ds1">_</div>
+      <div class="ds" id="ds2">_</div>
+      <div class="ds" id="ds3">_</div>
+      <div class="ds" id="ds4">_</div>
+      <div class="ds" id="ds5">_</div>
+      <div class="ds" id="ds6">_</div>
+    </div>
+
+    <div class="kp-grid" id="kp-grid">
+      <div class="kp-key" onclick="kpP('M')">M</div>
+      <div class="kp-key" onclick="kpP('H')">H</div>
+      <div class="kp-key" onclick="kpP('K')">K</div>
+      <div class="kp-key" onclick="kpP('T')">T</div>
+      <div class="kp-key" onclick="kpP('Z')">Z</div>
+      <div class="kp-key" onclick="kpP('I')">I</div>
+      <div class="kp-key" onclick="kpP('N')">N</div>
+      <div class="kp-key" onclick="kpP('R')">R</div>
+      <div class="kp-key" onclick="kpP('U')">U</div>
+      <div class="kp-key" onclick="kpP('X')">X</div>
+      <div class="kp-key" onclick="kpP('E')">E</div>
+      <div class="kp-key" onclick="kpP('V')">V</div>
+      <div class="kp-key" onclick="kpP('A')">A</div>
+      <div class="kp-key" onclick="kpP('P')">P</div>
+      <div class="kp-key" onclick="kpP('S')">S</div>
+      <div class="kp-key" onclick="kpP('W')">W</div>
+      <div class="kp-key del" onclick="kpD()">⌫ DEL</div>
+    </div>
+
+    <div class="kp-fb" id="kp-fb"></div>
+
+    <button id="restart-btn" onclick="restartGame">↩ TORNAR A COMENÇAR</button>
+  </div>
+</div>
+
+<!-- WIN SCREEN -->
+<div id="win-screen">
+  <div class="win-title">🎉 FELICITATS 🎉</div>
+  <div class="win-subtitle">Has desbloquejat el desafiament complet amb èxit!</div>
+  <div class="win-subtitle">Felicitats per resoldre tots els enigmes correctament!</div>
+  <div class="win-subtitle">Fes un document de text, escriu la paraula de la primera part + la paraula de la segona part i penja-la al Classroom o envia-li a l'Eros per a demostrar-li que has d'estar a "LA LLISTA DELS VENCEDORS"</div>
+</div>
+
+</div>
+
+<script>
+// ════════════════════════════════════════
+// CONFIGURATION
+// ════════════════════════════════════════
+const N = 7;
+
+// Correct answers (índex 0-4 correspon a opcions 1-5)
+// P1: 4→D (Encens durant minuts, l'apagues, encens altre i puges) = opció 4 = índex 3
+// P2: 4→D (Matemàticament 2 opcions, però la tècnica és D) = opció 4 = índex 3
+// P3: 1→A (10:30, MCM de 10 i 15) = opció 1 = índex 0
+// P4: 2→B (3 talls) = opció 2 = índex 1
+// P5: 3→C (16 triangles) = opció 3 = índex 2
+// P6: 3→C (Porta 3) = opció 3 = índex 2
+// P7: 3→C (Avi, pare i fill) = opció 3 = índex 2
+
+const correctAns = [
+  3,  // P1: opció 4 (Encens durant minuts...)
+  3,  // P2: opció 4 (2,8 / 4,6,10)
+  0,  // P3: opció 1 (10:30)
+  1,  // P4: opció 2 (3 talls)
+  2,  // P5: opció 3 (16 triangles)
+  2,  // P6: opció 3 (Porta 3)
+  2   // P7: opció 3 (Avi, pare i fill)
+];
+
+// Lletres revelades (EN ORDRE SUPERAT)
+const revealedLetters = ['S', 'U', 'P', 'E', 'R', 'A', 'T'];
+const CODE = 'SUPERAT';
+
+let selected   = Array(N).fill(null);
+let solved     = Array(N).fill(false);
+let qAttempts  = Array(N).fill(0);
+let kpIn       = '';
+let kpAttempts = 0;
+let kpBlocked  = false;
+
+// ════════════════════════════════════════
+// CARD INTERACTION
+// ════════════════════════════════════════
+function sel(i, s) {
+  if (solved[i] || qAttempts[i] >= 3) return;
+  
+  const opts = document.querySelectorAll(`#opts${i} .opt`);
+  opts.forEach(o => o.classList.remove('selected'));
+  opts[s].classList.add('selected');
+  selected[i] = s;
+  document.getElementById(`btn${i}`).disabled = false;
+}
+
+function check(i) {
+  const fb = document.getElementById(`fb${i}`);
+  const opts = document.querySelectorAll(`#opts${i} .opt`);
+  
+  if (selected[i] === null) return;
+  
+  const s = selected[i];
+
+  if (s === correctAns[i]) {
+    opts[s].classList.remove('selected');
+    opts[s].classList.add('correct');
+    solved[i] = true;
+    document.getElementById(`card${i}`).classList.add('solved');
+    document.getElementById(`ico${i}`).textContent = '✓';
+    
+    setTimeout(() => {
+      fb.className = 'fb ok';
+      fb.innerHTML = `✓ CORRECTE!`;
+      
+      updateProg();
+      if (solved.filter(Boolean).length === N) {
+        setTimeout(revealKp, 800);
+      } else {
+        setTimeout(() => {
+          const nextIdx = solved.findIndex((v, idx) => idx > i && !v);
+          if (nextIdx !== -1) {
+            document.getElementById(`card${nextIdx}`).classList.remove('locked');
+            document.getElementById(`ico${nextIdx}`).textContent = '🔓';
+            document.getElementById(`btn${nextIdx}`).disabled = false;
+          }
+        }, 600);
+      }
+    }, 300);
+    opts.forEach(o => o.classList.add('disabled'));
+    document.getElementById(`btn${i}`).disabled = true;
+
+  } else {
+    qAttempts[i]++;
+    opts[s].classList.add('wrong-sel');
+    opts[s].classList.remove('selected');
+
+    if (qAttempts[i] >= 3) {
+      setTimeout(() => {
+        opts[s].classList.remove('wrong-sel');
+        opts.forEach(o => o.classList.add('disabled'));
+        document.getElementById(`btn${i}`).disabled = true;
+        fb.className = 'fb err';
+        fb.innerHTML = '✗ Has esgotat els 3 intents. <strong>Hauràs de tornar a començar des del principi.</strong>';
+        const restartInCard = document.createElement('button');
+        restartInCard.className = 'btn-check';
+        restartInCard.style.cssText = 'margin-top:12px;border-color:rgba(244,63,94,.4);color:var(--acc2);display:block';
+        restartInCard.textContent = '↩ TORNAR A COMENÇAR';
+        restartInCard.onclick = restartGame;
+        document.getElementById(`fb${i}`).after(restartInCard);
+      }, 700);
+    } else {
+      setTimeout(() => {
+        opts[s].classList.remove('wrong-sel','disabled');
+        opts.forEach(o => o.classList.remove('disabled'));
+        document.getElementById(`btn${i}`).disabled = false;
+      }, 700);
+      fb.className = 'fb err';
+      const msgs = ['No és correcte, torna-ho a intentar.','Pensa-hi bé...','Gairebé, però no!','La resposta és una altra.'];
+      fb.textContent = `✗ ${msgs[Math.floor(Math.random()*msgs.length)]} (Intent ${qAttempts[i]}/3)`;
+    }
+    selected[i] = null;
+  }
+}
+
+function updateProg() {
+  const d = solved.filter(Boolean).length;
+  document.getElementById('prog-fill').style.width = (d/N*100)+'%';
+  document.getElementById('prog-count').textContent = `${d} / ${N}`;
+}
+
+function togHint(i) {
+  const h = document.getElementById(`h${i}`);
+  h.style.display = h.style.display === 'block' ? 'none' : 'block';
+}
+
+// ════════════════════════════════════════
+// KEYPAD REVEAL
+// ════════════════════════════════════════
+function revealKp() {
+  const ks = document.getElementById('kp-section');
+  ks.style.display = 'block';
+  ks.scrollIntoView({behavior:'smooth',block:'center'});
+}
+
+// ════════════════════════════════════════
+// KEYPAD INPUT
+// ════════════════════════════════════════
+function updDisp() {
+  for (let i = 0; i < N; i++) {
+    const s = document.getElementById(`ds${i}`);
+    if (i < kpIn.length) {
+      s.textContent = kpIn[i];
+      s.classList.add('filled');
+      s.classList.remove('err','win');
+    } else {
+      s.textContent = '_';
+      s.classList.remove('filled','err','win');
+    }
+  }
+}
+
+function kpP(l) {
+  if (kpBlocked || kpIn.length >= N) return;
+  kpIn += l;
+  updDisp();
+  if (kpIn.length === N) setTimeout(chkCode, 350);
+}
+
+function kpD() {
+  if (kpBlocked) return;
+  kpIn = kpIn.slice(0,-1);
+  updDisp();
+  const f = document.getElementById('kp-fb');
+  f.textContent = '';
+  f.className = 'kp-fb';
+}
+
+function chkCode() {
+  const f = document.getElementById('kp-fb');
+
+  if (kpIn === CODE) {
+    for (let i = 0; i < N; i++) document.getElementById(`ds${i}`).classList.add('win');
+    document.getElementById('lock-ico').textContent = '🔓';
+    document.getElementById('lock-ico').classList.add('open');
+    f.className = 'kp-fb ok';
+    f.textContent = '✓ CODI CORRECTE · ACCÉS CONCEDIT';
+    confetti();
+    setTimeout(() => {
+      document.getElementById('win-screen').style.display = 'block';
+      document.getElementById('win-screen').scrollIntoView({behavior:'smooth',block:'center'});
+    }, 1300);
+
+  } else {
+    kpAttempts++;
+    document.getElementById(`dot${kpAttempts-1}`).classList.add('used');
+
+    for (let i = 0; i < N; i++) document.getElementById(`ds${i}`).classList.add('err');
+    f.className = 'kp-fb err';
+
+    const remaining = 3 - kpAttempts;
+
+    if (kpAttempts >= 3) {
+      kpBlocked = true;
+      f.textContent = '✗ CODI INCORRECTE · CANDAU BLOQUEJAT';
+      setTimeout(() => { lockKeypad(); }, 800);
+    } else {
+      f.textContent = `✗ CODI INCORRECTE · Et queden ${remaining} intent${remaining===1?'':'s'}`;
+      setTimeout(() => {
+        kpIn = '';
+        updDisp();
+        f.textContent = '';
+        f.className = 'kp-fb';
+      }, 1800);
+    }
+  }
+}
+
+function lockKeypad() {
+  document.querySelectorAll('.kp-key').forEach(k => k.classList.add('disabled-key'));
+  document.getElementById('blocked-msg').style.display = 'block';
+  document.getElementById('restart-btn').style.display = 'inline-block';
+  for (let i = 0; i < N; i++) {
+    const s = document.getElementById(`ds${i}`);
+    s.textContent = '🔴';
+    s.classList.remove('filled','win');
+    s.classList.add('err');
+  }
+  document.getElementById('lock-ico').textContent = '🔒';
+  document.getElementById('lock-ico').style.filter = 'drop-shadow(0 0 12px rgba(244,63,94,.6))';
+}
+
+function restartGame() {
+  selected   = Array(N).fill(null);
+  solved     = Array(N).fill(false);
+  qAttempts  = Array(N).fill(0);
+  kpIn       = '';
+  kpAttempts = 0;
+  kpBlocked  = false;
+
+  updateProg();
+
+  document.getElementById('kp-section').style.display = 'none';
+  document.getElementById('blocked-msg').style.display = 'none';
+  document.getElementById('restart-btn').style.display = 'none';
+  document.getElementById('kp-fb').textContent = '';
+  document.getElementById('kp-fb').className = 'kp-fb';
+  document.getElementById('lock-ico').textContent = '🔒';
+  document.getElementById('lock-ico').style.filter = '';
+  document.getElementById('lock-ico').classList.remove('open');
+  for (let i = 0; i < N; i++) {
+    const s = document.getElementById(`ds${i}`);
+    s.textContent = '_';
+    s.className = 'ds';
+  }
+  document.querySelectorAll('.kp-key').forEach(k => k.classList.remove('disabled-key'));
+  for (let i = 0; i < 3; i++) document.getElementById(`dot${i}`).classList.remove('used');
+
+  for (let i = 0; i < N; i++) {
+    const card = document.getElementById(`card${i}`);
+    card.className = 'card' + (i===0?' active':' locked');
+    document.getElementById(`ico${i}`).textContent = i===0?'🔓':'🔒';
+    document.getElementById(`fb${i}`).textContent = '';
+    document.getElementById(`fb${i}`).className = 'fb';
+    const opts = document.querySelectorAll(`#opts${i} .opt`);
+    opts.forEach(o => { o.className = 'opt'; });
+    document.getElementById(`btn${i}`).disabled = true;
+    document.getElementById(`h${i}`).style.display = 'none';
+    const inCardRestart = card.querySelector('.btn-check[style*="acc2"]');
+    if (inCardRestart) inCardRestart.remove();
+  }
+
+  document.getElementById('win-screen').style.display = 'none';
+  window.scrollTo({top:0, behavior:'smooth'});
+}
+
+// Keyboard support - Restricted keys
+document.addEventListener('keydown', e => {
+  if (document.getElementById('kp-section').style.display !== 'block') return;
+  if (kpBlocked) return;
+  const l = e.key.toUpperCase();
+  if ('MHKTZINRUXEVAPSWG'.includes(l) && l.length === 1 && l !== ' ') kpP(l);
+  if (e.key === 'Backspace') kpD();
+});
+
+// ════════════════════════════════════════
+// CONFETTI
+// ════════════════════════════════════════
+function confetti() {
+  const c = document.getElementById('ptcl');
+  const cols = ['#c084fc','#34d399','#f43f5e','#fbbf24','#60a5fa','#f9a8d4'];
+  for (let i = 0; i < 120; i++) {
+    const p = document.createElement('div');
+    p.className = 'p';
+    const sz = Math.random()*12+4;
+    p.style.cssText = `width:${sz}px;height:${sz}px;left:${Math.random()*100}%;top:-12px;background:${cols[Math.floor(Math.random()*cols.length)]};animation-duration:${Math.random()*2+2.5}s;animation-delay:${Math.random()*2}s;border-radius:${Math.random()>.5?'50%':'3px'};`;
+    c.appendChild(p);
+    setTimeout(() => p.remove(), 6000);
+  }
+}
+</script>
+</body>
+</html>
